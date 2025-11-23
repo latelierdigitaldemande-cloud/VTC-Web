@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Réservez votre VTC premium - Service d'excellence">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>VTC Premium - Réservation Instantanée</title>
+    
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVlRDIFByZW1pdW0iLCJzaG9ydF9uYW1lIjoiVlRDIiwidGhlbWVfY29sb3IiOiIjMGEwYTBhIiwiYmFja2dyb3VuZF9jb2xvciI6IiNmZmZmZmYiLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsInN0YXJ0X3VybCI6Ii8ifQ==">
+    
+    <style>
+        /* ============================================
+           CONFIGURATION
+           ============================================ */
+        :root {
+            /* COULEURS - Change ici pour personnaliser */
+            --primary: #FFD700;           /* Or premium */
+            --secondary: #0a0a0a;         /* Noir profond */
+            --accent: #1a1a1a;            /* Gris foncé */
+            --text-light: #ffffff;
+            --text-dark: #0a0a0a;
+            --text-muted: #666666;
+            --bg-dark: #0a0a0a;
+            --bg-light: #ffffff;
+            --gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            
+            /* INFOS À MODIFIER */
+            --phone: "+33612345678";
+            --whatsapp: "33612345678";
+            --email: "contact@vtcpremium.fr";
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           HEADER MODERNE (GLASSMORPHISM)
+           ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* ============================================
+           HERO ULTRA-MODERNE
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient);
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .feature-badge::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* ============================================
+           FORMULAIRE MINIMALISTE ET MODERNE
+           ============================================ */
+        .booking-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.15);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--secondary);
+            color: var(--text-light);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ============================================
+           SECTION TARIFS PREMIUM
+           ============================================ */
+        .pricing {
+            padding: 6rem 2rem;
+            background: #fafafa;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-card .route {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           SECTION AVIS MODERNE
+           ============================================ */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--primary);
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.25rem;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           FOOTER MODERNE
+           ============================================ */
+        .footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.25rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-section a,
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ============================================
+           WHATSAPP BUTTON MODERNE
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.7); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-features {
+                justify-content: center;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .booking-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">VTC PREMIUM</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#reservation">Réserver</a></li>
+                    <li><a href="#tarifs">Tarifs</a></li>
+                    <li><a href="#avis">Avis</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+33612345678" class="cta-btn">Appeler</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <h1>
+                    Voyagez avec <span class="gradient-text">élégance</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Service VTC premium disponible 24/7. Réservez en 30 secondes et voyagez dans le confort absolu.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-badge">Disponible 24/7</div>
+                    <div class="feature-badge">Prix fixe</div>
+                    <div class="feature-badge">Véhicules premium</div>
+                </div>
+            </div>
+
+            <!-- FORMULAIRE SIMPLIFIÉ -->
+            <div class="booking-card fade-in">
+                <div class="form-header">
+                    <h2>Réservation rapide</h2>
+                    <p>Remplissez ce formulaire, on vous contacte</p>
+                </div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>📍 Départ</label>
+                        <input type="text" class="form-input" id="depart" placeholder="Adresse de départ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📍 Arrivée</label>
+                        <input type="text" class="form-input" id="arrivee" placeholder="Adresse d'arrivée" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>📅 Date</label>
+                            <input type="date" class="form-input" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>⏰ Heure</label>
+                            <input type="time" class="form-input" id="heure" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📱 Téléphone</label>
+                        <input type="tel" class="form-input" id="telephone" placeholder="+33 6 12 34 56 78" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Réserver sur WhatsApp →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TARIFS -->
+    <section class="pricing" id="tarifs">
+        <div class="section-header">
+            <h2>Nos tarifs fixes</h2>
+            <p>Prix transparents, sans surprise. Payez à bord en espèces ou carte bancaire.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-icon">✈️</div>
+                <h3>Aéroport CDG</h3>
+                <p class="route">Paris → CDG Terminal 1, 2, 3</p>
+                <div class="price">65<span>€</span></div>
+                <ul class="features-list">
+                    <li>Prise en charge à domicile</li>
+                    <li>Aide aux bagages</li>
+                    <li>Suivi de vol inclus</li>
+                    <li>Temps d'attente offert</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-icon">✈️</div>
+                <h3>Aéroport Orly</h3>
+                <p class="route">Paris → Orly Sud/Ouest</p>
+                <div class="price">55<span>€</span></div>
+                <ul class="features-list">
+                    <li>Prise en charge à domicile</li>
+                    <li>Aide aux bagages</li>
+                    <li>Suivi de vol inclus</li>
+                    <li>Temps d'attente offert</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-icon">🎢</div>
+                <h3>Disneyland Paris</h3>
+                <p class="route">Paris → Marne-la-Vallée</p>
+                <div class="price">70<span>€</span></div>
+                <ul class="features-list">
+                    <li>Aller simple ou A/R</li>
+                    <li>Véhicule familial</li>
+                    <li>Sièges bébé gratuits</li>
+                    <li>Retour à prix réduit</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-icon">🚄</div>
+                <h3>Gares parisiennes</h3>
+                <p class="route">Gare du Nord, Lyon, Montparnasse...</p>
+                <div class="price">35<span>€</span></div>
+                <ul class="features-list">
+                    <li>Depuis Paris intra-muros</li>
+                    <li>Aide aux bagages</li>
+                    <li>Disponible 24/7</li>
+                    <li>Réservation instantanée</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-icon">🏙️</div>
+                <h3>Paris intra-muros</h3>
+                <p class="route">Trajets dans Paris</p>
+                <div class="price">25<span>€</span></div>
+                <ul class="features-list">
+                    <li>Prix minimum garanti</li>
+                    <li>Tous arrondissements</li>
+                    <li>Paiement à bord</li>
+                    <li>Facture disponible</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-icon">🌟</div>
+                <h3>Sur mesure</h3>
+                <p class="route">Trajets personnalisés</p>
+                <div class="price">?<span>€</span></div>
+                <ul class="features-list">
+                    <li>Devis sur demande</li>
+                    <li>Longue distance</li>
+                    <li>Mise à disposition</li>
+                    <li>Événements spéciaux</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AVIS -->
+    <section class="testimonials" id="avis">
+        <div class="section-header">
+            <h2>Ce que disent nos clients</h2>
+            <p>Plus de 500 clients satisfaits nous font confiance</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Service impeccable ! Chauffeur ponctuel, véhicule très propre et confortable. J'utilise leurs services pour tous mes trajets aéroport maintenant."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div class="author-info">
+                        <h4>Mohamed K.</h4>
+                        <p>Client régulier</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Prix fixes très appréciables, pas de mauvaise surprise. Le chauffeur était pro et m'a même aidé avec mes bagages. Je recommande sans hésiter."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">K</div>
+                    <div class="author-info">
+                        <h4>Karim B.</h4>
+                        <p>Trajet CDG</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Réservation super simple par WhatsApp. Véhicule arrivé à l'heure pile. Service premium à prix raisonnable. C'est devenu mon VTC de référence."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">S</div>
+                    <div class="author-info">
+                        <h4>Sophie L.</h4>
+                        <p>Cliente depuis 6 mois</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>VTC PREMIUM</h3>
+                <p>
+                    Votre partenaire de confiance pour tous vos déplacements en Île-de-France. 
+                    Service disponible 24h/24, 7j/7.
+                </p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">👍</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="#">Aéroports</a>
+                <a href="#">Gares</a>
+                <a href="#">Événements</a>
+                <a href="#">Longue distance</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <a href="tel:+33612345678">📞 +33 6 12 34 56 78</a>
+                <a href="mailto:contact@vtcpremium.fr">✉️ contact@vtcpremium.fr</a>
+                <p>📍 Paris & Île-de-France</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Légal</h4>
+                <a href="#">Mentions légales</a>
+                <a href="#">CGV</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 VTC Premium. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/33612345678?text=Bonjour,%20je%20souhaite%20réserver%20un%20VTC" 
+       class="whatsapp-float" 
+       target="_blank" 
+       title="Réserver sur WhatsApp">
+        💬
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const WHATSAPP_NUMBER = '33612345678'; // Change ton numéro ici
+
+        // ============================================
+        // HEADER SCROLL EFFECT
+        // ============================================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // FORMULAIRE WHATSAPP
+        // ============================================
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const depart = document.getElementById('depart').value;
+            const arrivee = document.getElementById('arrivee').value;
+            const date = document.getElementById('date').value;
+            const heure = document.getElementById('heure').value;
+            const telephone = document.getElementById('telephone').value;
+            
+            // Message WhatsApp formaté
+            let message = `🚕 *NOUVELLE RÉSERVATION*\n\n`;
+            message += `📱 *Téléphone:* ${telephone}\n\n`;
+            message += `📍 *Départ:* ${depart}\n`;
+            message += `📍 *Arrivée:* ${arrivee}\n\n`;
+            message += `📅 *Date:* ${date}\n`;
+            message += `⏰ *Heure:* ${heure}\n\n`;
+            message += `✅ Merci de confirmer cette réservation.`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        });
+
+        // ============================================
+        // DATE MINIMUM
+        // ============================================
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // ============================================
+        // SMOOTH SCROLL
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // ANIMATION AU SCROLL
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.8s ease-out';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pricing-card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================
+        // FORMAT TÉLÉPHONE AUTOMATIQUE
+        // ============================================
+        document.getElementById('telephone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            
+            if (value.startsWith('0')) {
+                value = '+33 ' + value.substring(1);
+            } else if (!value.startsWith('+')) {
+                value = '+33 ' + value;
+            }
+            
+            // Format: +33 6 12 34 56 78
+            value = value.replace(/(\+33)(\d{1})(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4 $5 $6');
+            
+            e.target.value = value;
+        });
+
+        // ============================================
+        // PWA SERVICE WORKER
+        // ============================================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'vtc-premium-v2025';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(() => console.log('✅ PWA activée'))
+                    .catch(err => console.log('❌ Erreur PWA:', err));
+            });
+        }
+
+        // ============================================
+        // CONSOLE INFO
+        // ============================================
+        console.log('%c🚕 VTC PREMIUM 2025', 'font-size: 24px; font-weight: bold; background: linear-gradient(135deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent;');
+        console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #FFD700;');
+        console.log('%cPERSONNALISATION:', 'font-weight: bold; font-size: 14px;');
+        console.log('1. Ligne 10-15 : Change les couleurs (--primary, --secondary)');
+        console.log('2. Ligne 1221 : Change WHATSAPP_NUMBER');
+        console.log('3. Cherche "VTC PREMIUM" et remplace par ton nom');
+        console.log('4. Section tarifs (ligne 560+) : modifie les prix');
+        console.log('5. Avis clients (ligne 612+) : personnalise les témoignages');
+        console.log('\n%c✨ SITE ULTRA-MODERNE 2025 PRÊT !', 'color: #FFD700; font-weight: bold; font-size: 16px;');
+        console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #FFD700;');
+    </script>
+</body>
+</html>
